@@ -217,7 +217,9 @@ window.PORTFOLIO = {
         "Of 70 styles, 25 had enough records (10+) to judge: 3 under-staffed, 15 on plan, 7 over. The other 45 are flagged as too thin to call.",
         "Planner example: for 12,000 pieces in 10 days, the target-based plan needs 74 workers while achieved efficiency gives 70."
       ],
-      links: []
+      links: [
+        { label: "LinkedIn post", href: "https://lnkd.in/p/dh64BYdE" }
+      ]
     },
     {
       id: "cpm-pert-trip",
