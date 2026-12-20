@@ -141,6 +141,7 @@ window.PORTFOLIO = {
   /* ---------- Projects ----------
      To add a project: copy one object, paste it at the top of the list,
      change the id, and fill in the fields. Empty fields are hidden.
+     interactive: optional live figure in the project view: smvPlanner | oeeLosses
      diagram:  one of probe | oee | pareto | network | rail | mcdm | control | forming | capacity
      image:    optional path like "assets/img/my-project.png" (replaces the diagram)
      featured: true makes the card wide
@@ -200,6 +201,7 @@ window.PORTFOLIO = {
       short: "Excel and 3-page Power BI report",
       summary: "Can a style's standard minute value (SMV) tell us how many workers an order needs, and does that match what the factory actually staffs?",
       diagram: "capacity",
+      interactive: "smvPlanner",
       problem: "The project started as a MODAPTS study, but the data had no motion data at all. So the question changed: garment lines are often staffed by experience rather than calculation, and SMV should be able to show where a plan carries too many operators or too few.",
       objectives: [
         "Calculate the workers each order needs from its standard minute value (SMV).",

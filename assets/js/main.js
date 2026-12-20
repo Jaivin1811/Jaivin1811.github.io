@@ -121,6 +121,7 @@
   /* ---------- Project dialog ---------- */
   var dlg = $('#project-dialog'), lastTrigger = null;
   function section(title, inner) { return has(inner) ? '<section class="pd-sec"><h4>' + title + '</h4>' + inner + '</section>' : ''; }
+  function liveFor(p) { return has(p.interactive) && window.Interactives && window.Interactives[p.interactive]; }
   function openProject(id, trigger) {
     var idx = projects.findIndex(function (p) { return p.id === id; });
     if (idx < 0) return;
@@ -134,7 +135,7 @@
         '<h3 id="pd-title">' + esc(p.title) + '</h3>' + (has(p.short) ? '<p class="pd-short">' + esc(p.short) + '</p>' : '') +
       '</div><button type="button" class="pd-close" aria-label="Close project">×</button></div>' +
       '<div class="pd-body">' +
-        '<figure class="pd-fig">' + diagramFor(p) + '</figure>' +
+        (liveFor(p) ? '<figure class="pd-fig live"><div class="ix"></div></figure>' : '<figure class="pd-fig">' + diagramFor(p) + '</figure>') +
         '<div class="pd-main">' +
           section('Problem', has(p.problem) ? '<p>' + esc(p.problem) + '</p>' : '') +
           section('Objectives', has(p.objectives) ? '<ol>' + p.objectives.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol>' : '') +
@@ -148,6 +149,7 @@
         '<span class="sp"></span>' +
         (projects.length > 1 ? '<button type="button" class="btn small ghost" data-next="' + esc(next.id) + '">Next project →</button>' : '') +
       '</div>';
+    if (liveFor(p)) liveFor(p)(dlg.querySelector('.ix'));
     if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('lock'); }
     dlg.scrollTop = 0;
     try { history.replaceState(null, '', '#project-' + id); } catch (e) {}
