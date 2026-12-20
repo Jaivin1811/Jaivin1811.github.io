@@ -194,21 +194,29 @@ window.PORTFOLIO = {
     {
       id: "smv-capacity-planning",
       type: "Analytics",
-      status: "In progress",
+      status: "",
       title: "Capacity and manpower planning from standard minute values",
-      short: "Excel and Power BI",
-      summary: "Using garment production data to test whether each style was staffed above or below what its standard time requires.",
+      short: "Excel and 3-page Power BI report",
+      summary: "Can a style's standard minute value (SMV) tell us how many workers an order needs, and does that match what the factory actually staffs?",
       diagram: "capacity",
-      problem: "Garment lines are often staffed by experience rather than by calculation, which leads to some styles carrying too many operators and others too few.",
+      problem: "The project started as a MODAPTS study, but the data had no motion data at all. So the question changed: garment lines are often staffed by experience rather than calculation, and SMV should be able to show where a plan carries too many operators or too few.",
       objectives: [
-        "Calculate the workers each style needs from its standard minute value (SMV).",
-        "Compare that number with the workers actually used.",
-        "Flag over-staffed and under-staffed styles."
+        "Calculate the workers each order needs from its standard minute value (SMV).",
+        "Compare the target-based plan with what teams actually achieved.",
+        "Flag under-staffed, on-plan and over-staffed styles, and flag styles with too few records to judge.",
+        "Build a planner that turns a style, order quantity and deadline into a recommended headcount."
       ],
-      tools: ["Excel", "Power BI", "DAX basics", "Kaggle dataset"],
-      method: "Workers needed = (SMV × pieces) ÷ (shift minutes × expected efficiency), tested against actual workers per style.",
-      implementation: "Prepared the Kaggle garment worker productivity dataset in Excel and is building the Power BI report pages for production performance and staffing gaps.",
-      results: ["Findings will be added when the analysis is finished."],
+      tools: ["Excel", "Power BI", "DAX", "What-if parameters", "UCI dataset"],
+      method: "Workers needed = (SMV × pieces) ÷ (shift minutes × expected efficiency). Planning gap = actual ÷ target − 1, so it measures planning error rather than an independent test of staffing.",
+      implementation: "Used the UCI Machine Learning Repository's Productivity Prediction of Garment Employees dataset (1,197 team-days, 70 styles, 12 teams). Built the model in Excel with formulas and an assumptions sheet, then a 3-page Power BI report (Production, Planning vs Reality, Styles and Planner) with DAX measures, what-if parameters and conditional formatting.",
+      results: [
+        "Sewing: 59% of team-days were within ±5% of the target-based plan, 26% ran above it and 14.5% below it.",
+        "Only high-SMV styles ran below plan on average (−2.4%); low and medium SMV styles ran above it.",
+        "Days with a style change ran about 7% below plan, a staffing cost that never shows up in a headcount calculation.",
+        "Teams 5 and 8 were the weakest, at −5% and −7%.",
+        "Of 70 styles, 25 had enough records (10+) to judge: 3 under-staffed, 15 on plan, 7 over. The other 45 are flagged as too thin to call.",
+        "Planner example: for 12,000 pieces in 10 days, the target-based plan needs 74 workers while achieved efficiency gives 70."
+      ],
       links: []
     },
     {
@@ -229,26 +237,6 @@ window.PORTFOLIO = {
       method: "Critical path method with PERT-style time estimates.",
       implementation: "Modelled 23 activities with their dependencies, calculated earliest and latest times, and wrote up the result with a presentation.",
       results: ["The critical path runs through 29 days. Activities off that path carry slack that can be used to rebalance work."],
-      links: []
-    },
-    {
-      id: "aluminothermic-welding-60e1",
-      type: "Manufacturing",
-      status: "",
-      title: "Aluminothermic welding of a 60E1 rail joint",
-      short: "Progressive Welding Methods, VŠB-TUO",
-      summary: "Technology report with a 3D model of the joint and a welding procedure specification.",
-      diagram: "rail",
-      problem: "Joining railway rails on site calls for a process that works without a workshop. Aluminothermic welding does that, and the joint has to be designed, prepared and executed to a specification.",
-      objectives: [
-        "Describe the principle, regulations and equipment of aluminothermic welding.",
-        "Design the weldment and model it in 3D.",
-        "Write a WPS covering filler, edge preparation and bead sequence."
-      ],
-      tools: ["Autodesk Fusion", "WPS", "60E1 rail", "R260 steel"],
-      method: "Technology study followed by weldment design and a procedure specification.",
-      implementation: "Modelled the 60E1 rail joint in Autodesk Fusion. The profile is 172 mm high with a 72 mm head, 16.5 mm web and 150 mm foot, at 60.21 kg/m in grade R260 (260–300 HBW).",
-      results: [],
       links: []
     },
     {
@@ -291,26 +279,6 @@ window.PORTFOLIO = {
       links: [
         { label: "GitHub", href: "" }
       ]
-    },
-    {
-      id: "deep-drawing-dc04",
-      type: "Manufacturing",
-      status: "",
-      title: "Deep drawing of cylindrical cups in DC04 steel",
-      short: "Progressive Forming Technologies",
-      summary: "Blank sizing, drawing stages, blankholder force and tool dimensions for a cylindrical cup.",
-      diagram: "forming",
-      problem: "A deep-drawn cup has to be formed without wrinkles or tears, so the blank, the number of drawing stages and the blankholder force all have to be chosen together.",
-      objectives: [
-        "Size the blank for the finished cup.",
-        "Plan the drawing operations.",
-        "Calculate blankholder force and tool dimensions."
-      ],
-      tools: ["DC04 steel", "Forming limit diagrams", "ISO 12004-2"],
-      method: "Analytical design supported by forming limit theory.",
-      implementation: "Worked through the calculations stage by stage, alongside coursework on forming limit curves, circle grid analysis and digital image correlation.",
-      results: [],
-      links: []
     }
   ],
 
