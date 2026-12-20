@@ -177,6 +177,7 @@ window.PORTFOLIO = {
       short: "Excel workbook and Tableau Public",
       summary: "Overall equipment effectiveness for two machines across three shifts, with a downtime Pareto.",
       diagram: "oee",
+      interactive: "oeeLosses",
       problem: "Machines lose output to downtime, slow running and scrap. A single utilisation figure hides which of the three is responsible, so improvement effort goes to the wrong place.",
       objectives: [
         "Calculate OEE per machine and per shift.",
@@ -186,7 +187,12 @@ window.PORTFOLIO = {
       tools: ["Excel", "Tableau Public", "OEE", "Pareto analysis", "Kaggle dataset"],
       method: "OEE = Availability × Performance × Quality, calculated per machine (M1, M2) and shift (A, B, C).",
       implementation: "Built an Excel workbook with source data, OEE calculation and downtime Pareto sheets using live formulas and conditional formatting, then rebuilt it as an interactive Tableau Public dashboard.",
-      results: ["M1 on Shift B ran at 79% OEE, the finding the dashboard write-up is built around."],
+      results: [
+        "Overall OEE across both machines was 92.91%.",
+        "M1 on Shift B ran at 79.47%, the only machine-shift below the 85% world-class benchmark and the finding the dashboard write-up is built around.",
+        "M2 on Shift A was the best at 98.59%.",
+        "Electrical faults and starved machines caused about 44% of all downtime minutes, so fixing those two causes would remove almost half the lost time."
+      ],
       links: [
         { label: "LinkedIn post", href: "https://lnkd.in/p/dgEensd8" },
         { label: "Tableau Public dashboard", href: "" },
