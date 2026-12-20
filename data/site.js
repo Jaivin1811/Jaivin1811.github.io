@@ -187,6 +187,7 @@ window.PORTFOLIO = {
       implementation: "Built an Excel workbook with source data, OEE calculation and downtime Pareto sheets using live formulas and conditional formatting, then rebuilt it as an interactive Tableau Public dashboard.",
       results: ["M1 on Shift B ran at 79% OEE, the finding the dashboard write-up is built around."],
       links: [
+        { label: "LinkedIn post", href: "https://lnkd.in/p/dgEensd8" },
         { label: "Tableau Public dashboard", href: "" },
         { label: "GitHub", href: "" }
       ]
@@ -224,7 +225,7 @@ window.PORTFOLIO = {
     {
       id: "cpm-pert-trip",
       type: "Planning",
-      status: "",
+      status: "Coursework",
       title: "Trip planning with CPM and PERT",
       short: "Semester project, VŠB-TUO",
       summary: "A 23-activity project network with a 29-day critical path.",
@@ -244,9 +245,9 @@ window.PORTFOLIO = {
     {
       id: "mcdm-air-conditioner",
       type: "Planning",
-      status: "",
+      status: "Coursework",
       title: "Air conditioner selection with multi-criteria decision making",
-      short: "Coursework, VŠB-TUO",
+      short: "VŠB-TUO",
       summary: "Ranking air conditioners on several criteria at once using two MCDM methods.",
       diagram: "mcdm",
       problem: "The cheapest option is rarely the best, and the best performer is rarely the cheapest. Choosing between alternatives needs a method that weighs several criteria together.",
@@ -279,6 +280,7 @@ window.PORTFOLIO = {
       implementation: "Covers I-MR, Xbar-R and Xbar-S charts, attribute charts (P, NP, C, U), process capability, Gage R&R (crossed and nested), Pareto, fishbone, fractional factorial DOE, regression and correlation.",
       results: [],
       links: [
+        { label: "LinkedIn post", href: "https://lnkd.in/p/dmE65_F4" },
         { label: "GitHub", href: "" }
       ]
     }
