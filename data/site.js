@@ -106,7 +106,7 @@ window.PORTFOLIO = {
       period: "2025 to present, expected June 2027",
       note: "Thesis: Analysis of Workpiece Probe Accuracy and Their Potential Applications in Manufacturing.",
       highlights: [
-        "Multi-criteria decision making (Basis method, COPRAS)",
+        "Multi-criteria decision making (Order method, Basis and Pattern methods)",
         "CPM/PERT project planning",
         "Metrology: measurement uncertainty, control charts, Pareto and Ishikawa",
         "Progressive forming technologies and progressive welding methods",
@@ -256,19 +256,25 @@ window.PORTFOLIO = {
       type: "Planning",
       status: "Coursework",
       title: "Air conditioner selection with multi-criteria decision making",
-      short: "VŠB-TUO",
-      summary: "Ranking air conditioners on several criteria at once using two MCDM methods.",
+      short: "Progressive Management Methods, VŠB-TUO",
+      summary: "Ranking seven air conditioners on seven criteria with expert-weighted Basis and Pattern methods.",
       diagram: "mcdm",
-      problem: "The cheapest option is rarely the best, and the best performer is rarely the cheapest. Choosing between alternatives needs a method that weighs several criteria together.",
+      problem: "The cheapest option is rarely the best, and the best performer is rarely the cheapest. Choosing between seven real air conditioners on the Czech market needs a method that weighs price, capacity, efficiency, noise and installation factors together.",
       objectives: [
-        "Define criteria and weights for the choice.",
-        "Rank the alternatives with two methods.",
-        "Compare what the methods agree and disagree on."
+        "Define the criteria and mark each as a benefit (higher is better) or a cost (lower is better).",
+        "Derive criteria weights from a panel of experts and check that they agree.",
+        "Rank the alternatives with two methods and compare where they agree and disagree."
       ],
-      tools: ["Basis method", "COPRAS", "Excel"],
-      method: "Basis method and COPRAS applied to the same decision matrix.",
-      implementation: "Built the decision matrix, normalised the criteria, applied both methods and compared the rankings.",
-      results: [],
+      tools: ["Order method", "Kendall's coefficient of concordance", "Basis method", "Pattern method", "Excel"],
+      method: "Seven criteria: price, cooling capacity, power consumption, noise, SEER, weight and tonnage. Five experts ranked the criteria (Order method), with expert sub-weights applied. The same weighted decision matrix was then scored with the Basis method (each model compared with an average model) and the Pattern method (each model compared with the worst value on every criterion).",
+      implementation: "Collected prices and specifications for seven models from Czech retailers, built the decision matrix, calculated and normalised the weights, ran both methods, and compared the two rankings in a comparison chart.",
+      results: [
+        "Expert agreement was w = 0.857 (threshold 0.5), so the weights were reliable enough to use.",
+        "Price and cooling capacity carried the most weight (0.156 each), followed by SEER (0.153).",
+        "Both methods picked the same winner: Daikin Stylish FTXA50CB (Basis S = 1.403, Pattern S = 2.193), driven by the lowest noise (21 dB), low weight (12 kg) and a competitive price (34,300 CZK).",
+        "Both methods agreed on ranks 1 to 4 (Daikin Stylish, Daikin Emura, Panasonic Etherea, Toshiba Shorai EDGE) and on the last place (LG Artcool Mirror). They only swapped ranks 5 and 6.",
+        "The most expensive model ranked last, showing that a higher price did not buy better overall value."
+      ],
       links: []
     },
     {
