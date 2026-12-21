@@ -153,7 +153,7 @@ window.PORTFOLIO = {
       type: "Research",
       status: "In progress",
       title: "Analysis of Workpiece Probe Accuracy and Their Potential Applications in Manufacturing",
-      short: "Master's thesis, supervised by Ing. Lenka Čepová, Ph.D.",
+      short: "Master's thesis, VŠB-TUO",
       summary: "How accurately and how fast do workpiece probes measure on real CNC machines, and when can that accuracy be trusted for setup, in-process control or inspection?",
       diagram: "probe",
       problem: "A workpiece probe lets a CNC machine locate and measure a part without unclamping it, which shortens the loop between cutting and correcting. But manufacturers usually publish a single repeatability figure from ideal conditions. On a production machine, the result depends on the whole chain: probe, stylus, signal transmission, controller, machine axes, temperature and measuring strategy. A biased probe result written into a tool offset becomes an error on every later part.",
