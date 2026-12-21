@@ -15,7 +15,7 @@ window.PORTFOLIO = {
     status: "Open to internships and junior roles in the EU",
     email: "Jaivin1811@gmail.com",                              // TODO: professional email
     linkedin: "https://www.linkedin.com/in/jaivin-muthukumar",         // TODO
-    github: "https://github.com/muthukarjaivin-web",                  // TODO
+    github: "https://github.com/Jaivin1811",                  // TODO
     cv: "assets/cv/Jaivin-CV.pdf",                               // TODO: put your PDF at this path
     formEndpoint: "",   // Optional: Formspree URL, e.g. "https://formspree.io/f/xxxxxxx". Empty = opens the visitor's email app.
     updated: "2026"
