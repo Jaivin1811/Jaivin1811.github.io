@@ -499,3 +499,18 @@ svg .ix-tno{fill:var(--accent);font-size:9px;font-weight:600;text-anchor:middle}
 .ix-tests span{font-size:.9rem;line-height:1.35}
 .ix-tests small{grid-column:2;font:.78rem var(--mono);color:var(--ink-3)}
 .ix-right .ix-seg{margin-top:0}
+.ix-tabs{display:flex;flex-wrap:wrap;gap:0;margin:2px 0 14px;border-bottom:1px solid var(--line-strong)}
+.ix-tabs button{font:500 .85rem/1 var(--sans);text-transform:uppercase;letter-spacing:.1em;padding:10px 14px;background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--ink-3);cursor:pointer}
+.ix-tabs button:hover{color:var(--ink)}
+.ix-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.ix-verdict{margin:14px 0 0;padding:9px 12px;border:1px solid var(--line-strong);border-left:3px solid;font:600 .85rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em;background:var(--card)}
+.ix-verdict.ok{border-left-color:var(--ok);color:var(--ok)}
+.ix-verdict.warn{border-left-color:#c98a12;color:#a26c00}
+[data-theme="dark"] .ix-verdict.warn{color:#e8b54a;border-left-color:#e8b54a}
+.ix-verdict.bad{border-left-color:var(--accent);color:var(--accent)}
+svg .ix-zone{stroke:none}
+svg .ix-zone.ok{fill:color-mix(in srgb,var(--ok) 9%,transparent)}
+svg .ix-zone.warn{fill:color-mix(in srgb,#e0a21a 10%,transparent)}
+svg .ix-zone.bad{fill:color-mix(in srgb,var(--accent) 8%,transparent)}
+.ix-k .nc{text-transform:none}
+.ix-ctls.one{grid-template-columns:1fr}

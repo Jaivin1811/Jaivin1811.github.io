@@ -8,7 +8,7 @@
 
   function slider(id, label, min, max, step, value, unit, digits) {
     return `<label class="ix-ctl" for="${id}">
-      <span class="ix-k">${label}</span>
+      <span class="ix-k">${label.replace(/σ/g, '<span class="nc">σ</span>')}</span>
       <output class="ix-v" for="${id}" data-unit="${unit}" data-d="${digits}"></output>
       <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}">
     </label>`;
@@ -344,6 +344,168 @@
       draw();
     });
     draw();
+  };
+
+  /* ---------- Shared helpers for the quality lab ---------- */
+  const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+  const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
+  function verdict(el, cls, text) { el.className = 'ix-verdict ' + cls; el.textContent = text; }
+
+  /* ---------- Process capability ---------- */
+  I.capability = (el) => {
+    const LSL = 9.85, USL = 10.15, TGT = 10.00, N = 120;
+    // Fixed standard-normal scores, so the histogram moves smoothly as the sliders change.
+    const zs = []; let seed = 11;
+    const r = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < N; i++) zs.push(Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()));
+    el.innerHTML = `
+      <div class="ix-grid">
+        <div class="ix-left">
+          <svg class="ix-svg" viewBox="0 0 320 200" role="img" aria-label="Histogram of shaft diameters with a fitted normal curve and the specification limits. Parts outside the limits are shaded red."></svg>
+          <div class="readout ix-ro">
+            <div><span class="k">Cp</span><span class="v" data-o="cp"></span></div>
+            <div><span class="k">Cpk</span><span class="v ix-acc" data-o="cpk"></span></div>
+            <div><span class="k">Expected PPM out</span><span class="v" data-o="ppm"></span></div>
+            <div><span class="k">In this sample</span><span class="v" data-o="obs"></span></div>
+          </div>
+        </div>
+        <div class="ix-right">
+          <div class="ix-ctls">
+            ${slider('cap-mu', 'Process mean', 9.90, 10.10, 0.001, 10.02, ' mm', 3)}
+            ${slider('cap-sd', 'Process σ', 0.010, 0.070, 0.001, 0.035, ' mm', 3)}
+          </div>
+          <p class="ix-verdict" aria-live="polite"></p>
+          <p class="ix-note">Cp compares the tolerance with the process spread. Cpk also checks how centred the process is, so moving the mean off target lowers Cpk but not Cp. A common target is Cpk ≥ 1.33. Simulated data, spec 10.00 ± 0.15 mm.</p>
+        </div>
+      </div>`;
+    const svg = el.querySelector('svg'), v = (id) => +el.querySelector('#' + id).value;
+    const out = (k, t) => { el.querySelector(`[data-o="${k}"]`).textContent = t; };
+    const X0 = 16, X1 = 304, B = 150, lo = 9.78, hi = 10.22;
+    const px = (x) => X0 + (x - lo) / (hi - lo) * (X1 - X0);
+    function draw() {
+      syncOutputs(el);
+      const mu = v('cap-mu'), sd = v('cap-sd');
+      const xs = zs.map((z) => mu + sd * z);
+      const bins = 22, bw = (hi - lo) / bins, cnt = new Array(bins).fill(0);
+      xs.forEach((x) => { const k = Math.floor((x - lo) / bw); if (k >= 0 && k < bins) cnt[k]++; });
+      const peak = N * bw / (sd * Math.sqrt(2 * Math.PI));
+      const scale = 108 / Math.max(peak, ...cnt, 1);
+      let s = `<path d="M${X0} ${B}H${X1}" class="d-line"/>`;
+      cnt.forEach((c, k) => {
+        const a = lo + k * bw, out = a + bw <= LSL || a >= USL;
+        if (c) s += `<rect x="${px(a) + .6}" y="${B - c * scale}" width="${px(a + bw) - px(a) - 1.2}" height="${c * scale}" class="${out ? 'd-acc-fill' : 'd-hatch'}"/>`;
+      });
+      let curve = '';
+      for (let i = 0; i <= 120; i++) { const x = lo + (hi - lo) * i / 120, y = N * bw * Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI)); curve += (i ? 'L' : 'M') + px(x).toFixed(1) + ' ' + (B - y * scale).toFixed(1); }
+      s += `<path d="${curve}" class="d-dim" style="stroke-width:1.6"/>`;
+      [[LSL, 'LSL 9.85'], [USL, 'USL 10.15']].forEach(([x, l]) => { s += `<path d="M${px(x)} 26V${B + 4}" class="d-acc-line ix-lim"/><text x="${px(x)}" y="20" class="d-text">${l}</text>`; });
+      s += `<path d="M${px(TGT)} 34V${B}" class="d-thin d-center"/><text x="${px(TGT)}" y="30" class="d-text d-faint">target</text>`;
+      // ±3σ dimension line under the axis
+      const a3 = Math.max(X0, px(mu - 3 * sd)), b3 = Math.min(X1, px(mu + 3 * sd)), yd = B + 14;
+      s += `<path d="M${a3} ${yd}H${b3}M${a3} ${yd - 4}V${yd + 4}M${b3} ${yd - 4}V${yd + 4}" class="d-dim"/>
+            <text x="${(a3 + b3) / 2}" y="${yd - 4}" class="d-text d-dimtext">6σ spread</text>`;
+      svg.innerHTML = s;
+      const cp = (USL - LSL) / (6 * sd), cpk = Math.min(USL - mu, mu - LSL) / (3 * sd);
+      const ppm = (Phi((LSL - mu) / sd) + 1 - Phi((USL - mu) / sd)) * 1e6;
+      out('cp', cp.toFixed(2)); out('cpk', cpk.toFixed(2));
+      out('ppm', ppm < 1 ? '< 1' : fmt(ppm));
+      out('obs', `${xs.filter((x) => x < LSL || x > USL).length} of ${N} out`);
+      const vEl = el.querySelector('.ix-verdict');
+      if (cpk >= 1.33) verdict(vEl, 'ok', 'Capable: Cpk ≥ 1.33');
+      else if (cpk >= 1) verdict(vEl, 'warn', 'Marginal: Cpk between 1.00 and 1.33');
+      else verdict(vEl, 'bad', 'Not capable: Cpk below 1.00');
+    }
+    el.addEventListener('input', draw); draw();
+  };
+
+  /* ---------- Gage R&R (components of variation) ---------- */
+  I.gageRR = (el) => {
+    const TOL = 0.30;
+    el.innerHTML = `
+      <div class="ix-grid">
+        <div class="ix-left">
+          <svg class="ix-svg" viewBox="0 0 320 214" role="img" aria-label="Components of variation bar chart: Gage R&amp;R, repeatability, reproducibility and part-to-part, as percent of study variation, with 10 and 30 percent guide lines."></svg>
+          <div class="readout ix-ro">
+            <div><span class="k">%Study var</span><span class="v ix-acc" data-o="sv"></span></div>
+            <div><span class="k">%Tolerance</span><span class="v" data-o="tol"></span></div>
+            <div><span class="k">Distinct categories</span><span class="v" data-o="ndc"></span></div>
+          </div>
+        </div>
+        <div class="ix-right">
+          <div class="ix-ctls one">
+            ${slider('grr-ev', 'Repeatability σ', 0.000, 0.015, 0.0005, 0.004, ' mm', 4)}
+            ${slider('grr-av', 'Reproducibility σ', 0.000, 0.015, 0.0005, 0.002, ' mm', 4)}
+            ${slider('grr-pv', 'Part-to-part σ', 0.005, 0.050, 0.0005, 0.030, ' mm', 4)}
+          </div>
+          <p class="ix-verdict" aria-live="polite"></p>
+          <p class="ix-note">Repeatability is the same operator measuring the same part again. Reproducibility is different operators measuring it. Guidelines: under 10% acceptable, 10–30% may be acceptable depending on the use, over 30% unacceptable, and at least 5 distinct categories. Simulated study, tolerance 0.30 mm.</p>
+        </div>
+      </div>`;
+    const svg = el.querySelector('svg'), v = (id) => +el.querySelector('#' + id).value;
+    const out = (k, t) => { el.querySelector(`[data-o="${k}"]`).textContent = t; };
+    function draw() {
+      syncOutputs(el);
+      const ev = v('grr-ev'), av = v('grr-av'), pv = v('grr-pv');
+      const grr = Math.hypot(ev, av), tv = Math.hypot(grr, pv);
+      const pct = (x) => x / tv * 100;
+      const rows = [['Gage R&R', pct(grr), true], ['Repeatability', pct(ev)], ['Reproducibility', pct(av)], ['Part-to-part', pct(pv)]];
+      const X0 = 96, X1 = 296, Y0 = 30, rh = 26, px = (p) => X0 + p / 100 * (X1 - X0);
+      let s = `<rect x="${X0}" y="${Y0 - 8}" width="${px(10) - X0}" height="${rows.length * rh + 8}" class="ix-zone ok"/>
+               <rect x="${px(10)}" y="${Y0 - 8}" width="${px(30) - px(10)}" height="${rows.length * rh + 8}" class="ix-zone warn"/>
+               <rect x="${px(30)}" y="${Y0 - 8}" width="${X1 - px(30)}" height="${rows.length * rh + 8}" class="ix-zone bad"/>
+               <text x="${X0}" y="16" class="d-text" text-anchor="start">% STUDY VARIATION</text>`;
+      [0, 10, 30, 50, 100].forEach((t) => { s += `<path d="M${px(t)} ${Y0 + rows.length * rh}v4" class="d-thin"/><text x="${px(t)}" y="${Y0 + rows.length * rh + 15}" class="d-text d-faint">${t}</text>`; });
+      [10, 30].forEach((t) => { s += `<path d="M${px(t)} ${Y0 - 8}V${Y0 + rows.length * rh}" class="d-dim d-dash"/>`; });
+      rows.forEach(([n, p, key], i) => {
+        const y = Y0 + i * rh;
+        s += `<text x="${X0 - 8}" y="${y + 15}" class="d-text${key ? ' d-strong' : ''}" text-anchor="end">${n}</text>
+              <rect x="${X0}" y="${y + 4}" width="${Math.max(0.5, px(Math.min(p, 100)) - X0)}" height="16" class="${key ? (p > 30 ? 'd-acc-fill' : 'd-node-fill') : 'd-hatch'}"/>
+              <text x="${Math.min(px(Math.min(p, 100)) + 5, X1 - 2)}" y="${y + 16}" class="d-text" text-anchor="${px(p) + 34 > X1 ? 'end' : 'start'}">${p.toFixed(1)}%</text>`;
+      });
+      // 6σ spreads against the tolerance, drawn to the same scale
+      const sc = 150 / TOL, y1 = 172;
+      [['Tolerance', TOL, 'd-thin d-dash'], ['Parts 6σ', 6 * pv, 'd-line'], ['Gauge 6σ', 6 * grr, 'd-acc-line']].forEach(([l, w, c], i) => {
+        const y = y1 + i * 13, w2 = Math.min(w, TOL * 1.25) * sc / 2, cx = X0 + 75;
+        s += `<text x="${X0 - 8}" y="${y + 3}" class="d-text" text-anchor="end">${l}</text><path d="M${cx - w2} ${y}H${cx + w2}" class="${c}"/>`;
+      });
+      svg.innerHTML = s;
+      const sv = pct(grr), ndc = Math.max(1, Math.floor(1.41 * pv / Math.max(grr, 1e-9)));
+      out('sv', sv.toFixed(1) + '%');
+      out('tol', (6 * grr / TOL * 100).toFixed(1) + '%');
+      out('ndc', ndc >= 50 ? '50+' : String(ndc));
+      const vEl = el.querySelector('.ix-verdict');
+      if (sv < 10 && ndc >= 5) verdict(vEl, 'ok', 'Acceptable measurement system');
+      else if (sv <= 30 && ndc >= 5) verdict(vEl, 'warn', 'May be acceptable, depending on the application');
+      else verdict(vEl, 'bad', sv > 30 ? 'Unacceptable: the gauge hides real part differences' : 'Too few distinct categories to tell parts apart');
+    }
+    el.addEventListener('input', draw); draw();
+  };
+
+  /* ---------- Quality lab: tabs that hold the three tools ---------- */
+  I.qualityLab = (el) => {
+    const tabs = [['controlChart', 'Control chart'], ['capability', 'Capability'], ['gageRR', 'Gage R&R']];
+    el.innerHTML = `
+      <div class="ix-title"><span>Quality methods lab</span><span class="ix-sub">Three tools from the library, on simulated shaft-diameter data</span></div>
+      <div class="ix-tabs" role="tablist" aria-label="Quality tools">
+        ${tabs.map(([k, l], i) => `<button type="button" role="tab" id="ql-tab-${k}" aria-controls="ql-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-k="${k}">${l}</button>`).join('')}
+      </div>
+      <div class="ix-panel" id="ql-panel" role="tabpanel"></div>`;
+    const list = el.querySelector('.ix-tabs');
+    let panelRef = el.querySelector('.ix-panel');
+    function show(k) {
+      list.querySelectorAll('button').forEach((b) => { const on = b.dataset.k === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+      const fresh = panelRef.cloneNode(false); panelRef.replaceWith(fresh); // drop old listeners
+      fresh.setAttribute('aria-labelledby', 'ql-tab-' + k);
+      panelRef = fresh; I[k](fresh);
+      if (k === 'controlChart') { const t = fresh.querySelector('.ix-title'); if (t) t.remove(); }
+    }
+    list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
+    list.addEventListener('keydown', (e) => {
+      if (!/^Arrow(Left|Right)$/.test(e.key)) return;
+      const bs = [...list.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+      const n = bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length]; n.focus(); show(n.dataset.k);
+    });
+    show('controlChart');
   };
 
   window.Interactives = I;
