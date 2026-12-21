@@ -203,7 +203,7 @@ window.PORTFOLIO = {
       links: [
         { label: "LinkedIn post", href: "https://lnkd.in/p/dgEensd8" },
         { label: "Tableau Public dashboard", href: "https://public.tableau.com/app/profile/jaivin.muthukumar/viz/OEE_Tableau/Dashboard1" },
-        { label: "GitHub", href: "" }
+        { label: "GitHub", href: "https://github.com/Jaivin1811/oee-downtime-dashboard" }
       ]
     },
     {
