@@ -309,7 +309,7 @@ window.PORTFOLIO = {
       ],
       links: [
         { label: "LinkedIn post", href: "https://lnkd.in/p/dmE65_F4" },
-        { label: "GitHub", href: "" }
+        { label: "GitHub", href: "https://github.com/Jaivin1811/minitab-quality-methods" }
       ]
     }
   ],
