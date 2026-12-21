@@ -301,7 +301,12 @@ window.PORTFOLIO = {
       tools: ["Minitab", "SPC", "MSA", "DOE"],
       method: "One worked example per method.",
       implementation: "Covers I-MR, Xbar-R and Xbar-S charts, attribute charts (P, NP, C, U), process capability, Gage R&R (crossed and nested), Pareto, fishbone, fractional factorial DOE, regression and correlation.",
-      results: [],
+      results: [
+        "Gage R&R on shaft diameter (3 operators × 10 parts × 3 trials, crossed ANOVA): total Gage R&R was 13.21% of study variation, acceptable under AIAG (10–30%).",
+        "The gauge was not the main problem. Repeatability (equipment) was only 4.57%, while reproducibility (operator to operator) was 12.40%, nearly three times higher.",
+        "Part-to-part variation was 99.12% and the number of distinct categories was 10 (threshold ≥ 5), so the system can tell parts apart.",
+        "Conclusion: fix operator technique with training and a measurement SOP, not new equipment. That is why MSA comes before capability analysis or SPC."
+      ],
       links: [
         { label: "LinkedIn post", href: "https://lnkd.in/p/dmE65_F4" },
         { label: "GitHub", href: "" }
@@ -328,7 +333,7 @@ window.PORTFOLIO = {
       { n: "Fishbone and 5 Why", s: "applied" },
       { n: "SPC", s: "applied" },
       { n: "Process capability (Cp/Cpk)", s: "studied" },
-      { n: "Gauge R&R / MSA", s: "studied" },
+      { n: "Gauge R&R / MSA", s: "applied" },
       { n: "FMEA", s: "studied" },
       { n: "ISO 9001:2015", s: "studied" }
     ]},
