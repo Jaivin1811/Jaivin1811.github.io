@@ -143,6 +143,11 @@
           section('Implementation', has(p.implementation) ? '<p>' + esc(p.implementation) + '</p>' : '') +
           section('Results and key findings', C.bullets(p.results)) +
         '</div>' +
+        (has(p.gallery) ? '<section class="pd-gallery"><h4>' + esc(p.galleryTitle || 'Photos') + '</h4><div class="pg-grid">' +
+          p.gallery.map(function (g, gi) {
+            return '<figure><a href="' + esc(g.src) + '" target="_blank" rel="noopener"><img src="' + esc(g.src) + '" alt="' + esc(g.caption) + '" loading="lazy"></a>' +
+              '<figcaption><b>' + String.fromCharCode(65 + gi) + '</b>' + esc(g.caption) + '</figcaption></figure>';
+          }).join('') + '</div>' + (has(p.galleryNote) ? '<p class="pg-note">' + esc(p.galleryNote) + '</p>' : '') + '</section>' : '') +
       '</div>' +
       '<div class="pd-foot">' +
         links.map(function (l) { return '<a class="btn small primary" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>'; }).join('') +

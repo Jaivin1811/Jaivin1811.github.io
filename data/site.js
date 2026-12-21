@@ -174,6 +174,16 @@ window.PORTFOLIO = {
         "Linked probe accuracy to productivity: measurement variation inflates observed process variation (lower Cpk), and probing trades setup time (availability) against cycle time (performance) in OEE.",
         "Next: measurements on the department's machines, then recommendations. Results will be added here."
       ],
+      galleryTitle: "Equipment used in the thesis",
+      gallery: [
+        { src: "assets/img/thesis/probe-omp40-2.jpg", caption: "Renishaw OMP40-2: kinematic probe, optical transmission, ruby stylus" },
+        { src: "assets/img/thesis/probe-rmp60.jpg", caption: "Renishaw RMP60: kinematic probe, radio transmission" },
+        { src: "assets/img/thesis/probe-rmp600.jpg", caption: "Renishaw RMP600: strain-gauge probe, radio transmission" },
+        { src: "assets/img/thesis/mazak-integrex-i350h.jpg", caption: "Mazak INTEGREX i-350H ST multi-tasking turning centre" },
+        { src: "assets/img/thesis/dmg-mori-dmu50.jpg", caption: "DMG MORI DMU 50 five-axis machining centre" },
+        { src: "assets/img/thesis/mas-mcv1270.jpg", caption: "MAS MCV 1270 vertical machining centre" }
+      ],
+      galleryNote: "Photos taken by me at the Department of Mechanical Technology, VŠB-TUO.",
       links: []
     },
     {
@@ -195,9 +205,9 @@ window.PORTFOLIO = {
       method: "OEE = Availability × Performance × Quality, calculated per machine (M1, M2) and shift (A, B, C).",
       implementation: "Built an Excel workbook with source data, OEE calculation and downtime Pareto sheets using live formulas and conditional formatting, then rebuilt it as an interactive Tableau Public dashboard.",
       results: [
-        "Overall OEE across both machines was 92.91%.",
+        "Average OEE across all machine-shift records was 91.67%.",
         "M1 on Shift B ran at 79.47%, the only machine-shift below the 85% world-class benchmark and the finding the dashboard write-up is built around.",
-        "M2 on Shift A was the best at 98.59%.",
+        "M2 on Shift A was the best at 97.77%.",
         "Electrical faults and starved machines caused about 44% of all downtime minutes, so fixing those two causes would remove almost half the lost time."
       ],
       links: [

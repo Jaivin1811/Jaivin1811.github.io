@@ -103,9 +103,9 @@
 
   /* ---------- OEE by machine and shift, with a downtime Pareto ---------- */
   I.oeeLosses = (el) => {
-    // Values from the Tableau Public dashboard (Kaggle dataset, January 2025).
-    const oee = { M1: { A: 94.46, B: 79.47, C: 96.90 }, M2: { A: 98.59, B: 96.47, C: 90.91 } };
-    const overall = 92.91, target = 85;
+    // Values from the Excel workbook pivot: average OEE per machine-shift (Kaggle dataset, January 2025).
+    const oee = { M1: { A: 90.08, B: 79.47, C: 94.59 }, M2: { A: 97.77, B: 96.47, C: 90.91 } };
+    const overall = 91.67, target = 85;
     // Downtime causes as share of total downtime minutes (from the Pareto's cumulative %).
     const cum = [['Electrical', .2212], ['Starved', .4423], ['Changeover', .6322], ['Mechanical', .7752], ['Quality', .8978], ['Blocked', 1]];
     const causes = cum.map((c, i) => ({ n: c[0], s: c[1] - (i ? cum[i - 1][1] : 0) }));
