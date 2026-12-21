@@ -32,7 +32,7 @@ window.PORTFOLIO = {
     facts: [
       { k: "Based in", v: "Ostrava, Czech Republic" },
       { k: "Studying", v: "MSc Industrial Engineering, VŠB-TUO" },
-      { k: "Languages", v: "English, Czech (beginner)" },
+      { k: "Languages", v: "English (IELTS B2), Czech (beginner)" },
       { k: "Looking for", v: "Internships and junior roles, EU" }
     ],
     focus: [
@@ -48,10 +48,10 @@ window.PORTFOLIO = {
   /* ---------- Work experience ---------- */
   experience: [
     {
-      role: "Purchasing / Data Sourcing Intern",
+      role: "Data Sourcing Intern",
       org: "BSH Household Appliances",
       place: "Chennai, India",
-      period: "",
+      period: "2023 to 2024",
       summary: "Supported purchasing with supplier data, offer comparisons and cost analysis for refrigerator and laundry products.",
       figures: [
         { v: "7", l: "suppliers tracked for a new product development project" }
@@ -66,31 +66,31 @@ window.PORTFOLIO = {
         "Worked with the cost value stream engineering team to analyse machining, loading and unloading time for injection-moulded products, and did the same for carton boxes.",
         "Turned raw supplier data into side-by-side comparisons that purchasing could use."
       ],
-      exposure: ["SAP MM", "Excel", "Power Query", "Supplier management", "Cost analysis", "NPD sourcing"]
+      exposure: ["SAP MM", "Teamcenter", "Excel", "Power Query", "Supplier management", "Cost analysis", "NPD sourcing"]
     },
     {
-      role: "Quality Engineer / Inspector",
+      role: "Quality Engineer",
       org: "Aquasub Engineering",
-      place: "India",
-      period: "",
+      place: "Coimbatore, India",
+      period: "2024 to 2025",
       summary: "About a year inspecting machined parts, castings and child parts of pumps and motors, including onsite inspections at suppliers.",
       figures: [
-        { v: "13 min", l: "saved per lot through a Kaizen improvement" },
-        { v: "15 lots", l: "inspected at peak" },
+        { v: "12 min", l: "saved per lot through a Kaizen improvement" },
+        { v: "15 lots", l: "per week inspected at peak" },
         { v: "−20% / −30%", l: "defects and nonconformances, team result" }
       ],
       responsibilities: [
         "Inspected machined parts, castings and child parts of pumps and motors against drawings.",
         "Measured with vernier calipers, micrometers, height gauges and thread gauges.",
         "Recorded results on paper and in Excel, and issued rejection and nonconformance reports.",
-        "Handled up to 15 lots during peak periods.",
+        "Handled up to 15 lots per week at peak.",
         "Applied GD&T and first article inspection (FAI)."
       ],
       contributions: [
         "Used a fishbone diagram to trace size variation in pump components.",
         "Used 5 Why during supplier onsite inspections to reach the cause, then discussed fixes with the supplier.",
         "Worked with my manager on supplier audits for new supplier release.",
-        "Kaizen improvement that saved 13 minutes per lot.",
+        "Proposed and implemented a Kaizen for checking bolt head socket depth that saved 12 minutes per lot, bringing inspection time down to 15 minutes.",
         "Part of the team whose work reduced defects by 20% and nonconformances by 30%."
       ],
       exposure: ["GD&T", "FAI", "NCR", "Fishbone", "5 Why", "Supplier audits", "Kaizen", "Excel"]
@@ -103,7 +103,7 @@ window.PORTFOLIO = {
       degree: "MSc, Industrial Engineering",
       org: "VŠB – Technical University of Ostrava",
       place: "Ostrava, Czech Republic",
-      period: "",
+      period: "2025 to present, expected June 2027",
       note: "Thesis: Analysis of Workpiece Probe Accuracy and Their Potential Applications in Manufacturing.",
       highlights: [
         "Multi-criteria decision making (Basis method, COPRAS)",
@@ -115,18 +115,18 @@ window.PORTFOLIO = {
     },
     {
       degree: "B.Eng., Mechanical Engineering",
-      org: "Anna University",
+      org: "KPRIET, Anna University",
       place: "India",
-      period: "",
-      note: "",
+      period: "2020 to 2024",
+      note: "First Class (72%). Thesis: Mechanical characterisation of PETG parts processed by FDM.",
       highlights: []
     },
     {
       degree: "Diploma, Mechanical Engineering",
-      org: "",
+      org: "Kongu Polytechnic College",
       place: "India",
-      period: "",
-      note: "Diploma thesis on parts printed in PETG by FDM.",
+      period: "2017 to 2020",
+      note: "Grade: 73%",
       highlights: []
     }
   ],
@@ -303,7 +303,7 @@ window.PORTFOLIO = {
       { n: "Multi-criteria decision making", s: "applied" },
       { n: "Value stream mapping", s: "studied" },
       { n: "MRP, EOQ, S&OP", s: "studied" },
-      { n: "Standard time (SMV)", s: "learning" },
+      { n: "Standard time (SMV)", s: "applied" },
       { n: "Discrete-event simulation (AnyLogic)", s: "learning" }
     ]},
     { cat: "Quality management", blurb: "Finding out what is wrong and why.", items: [
@@ -311,7 +311,8 @@ window.PORTFOLIO = {
       { n: "GD&T", s: "applied" },
       { n: "Nonconformance reporting", s: "applied" },
       { n: "Fishbone and 5 Why", s: "applied" },
-      { n: "SPC and process capability", s: "applied" },
+      { n: "SPC", s: "applied" },
+      { n: "Process capability (Cp/Cpk)", s: "studied" },
       { n: "Gauge R&R / MSA", s: "studied" },
       { n: "FMEA", s: "studied" },
       { n: "ISO 9001:2015", s: "studied" }
@@ -332,9 +333,9 @@ window.PORTFOLIO = {
       { n: "SAP S/4HANA procure-to-pay", s: "learning" }
     ]},
     { cat: "CAD and engineering software", blurb: "Designing and managing product data.", items: [
-      { n: "Siemens NX", s: "applied" },
+      { n: "Siemens NX", s: "studied" },
       { n: "Autodesk Fusion", s: "applied" },
-      { n: "Teamcenter (PDM)", s: "studied" }
+      { n: "Teamcenter (PDM)", s: "applied" }
     ]},
     { cat: "Data analytics and visualization", blurb: "Turning records into decisions.", items: [
       { n: "Excel (XLOOKUP, pivots, Power Query)", s: "applied" },
@@ -351,8 +352,13 @@ window.PORTFOLIO = {
 
   /* ---------- Certifications and learning ---------- */
   certifications: [
-    { n: "Lean Six Sigma White Belt", by: "", s: "Completed" },
-    { n: "SAP Business Process course", by: "", s: "Completed" },
+    { n: "Fundamentals of Measurement System Analysis (MSA)", by: "Simplilearn, 2026", s: "Completed" },
+    { n: "Overview of SAP S/4HANA", by: "SAP, 2026", s: "Completed" },
+    { n: "Business Processes in SAP S/4HANA Sourcing and Procurement", by: "SAP, 2026", s: "Completed" },
+    { n: "Power BI Basics", by: "Simplilearn, 2026", s: "Completed" },
+    { n: "White Belt in Lean Sigma", by: "Council for Six Sigma Certification, 2025", s: "Completed" },
+    { n: "Introduction to Microsoft Excel", by: "Simplilearn, 2025", s: "Completed" },
+    { n: "Power Plant Engineering and Industrial Context", by: "L&T, 2023", s: "Completed" },
     { n: "Lean Six Sigma Yellow Belt", by: "", s: "Next" },
     { n: "SAP S/4HANA procure-to-pay (S4500 path)", by: "", s: "In progress" },
     { n: "ISO 14001 internal auditor course", by: "Advisera", s: "Planned" },
@@ -374,10 +380,10 @@ window.PORTFOLIO = {
 
   /* ---------- Journey: shown as a drawing revision table ---------- */
   journey: [
-    { rev: "A", t: "Diploma in Mechanical Engineering", added: "Machine and manufacturing fundamentals. Diploma thesis on FDM-printed PETG." },
-    { rev: "B", t: "B.Eng. in Mechanical Engineering, Anna University", added: "Engineering depth in design, materials and manufacturing." },
-    { rev: "C", t: "Purchasing / data sourcing internship, BSH", added: "Supplier comparison, cost analysis, SAP MM data, seven suppliers tracked for NPD." },
-    { rev: "D", t: "Quality engineer / inspector, Aquasub Engineering", added: "Inspection, GD&T, FAI, supplier audits, a Kaizen saving 13 minutes per lot, and a team result of −20% defects and −30% nonconformances." },
+    { rev: "A", t: "Diploma in Mechanical Engineering", added: "Machine and manufacturing fundamentals." },
+    { rev: "B", t: "B.Eng. in Mechanical Engineering, Anna University", added: "Engineering depth in design, materials and manufacturing. Bachelor's thesis on FDM-printed PETG parts." },
+    { rev: "C", t: "Data sourcing internship, BSH", added: "Supplier comparison, cost analysis, SAP MM data, seven suppliers tracked for NPD." },
+    { rev: "D", t: "Quality engineer, Aquasub Engineering", added: "Inspection, GD&T, FAI, supplier audits, a Kaizen saving 12 minutes per lot, and a team result of −20% defects and −30% nonconformances." },
     { rev: "E", t: "Moved to Ostrava for the MSc at VŠB-TUO", added: "Industrial engineering methods, metrology, forming, welding, operations management." },
     { rev: "F", t: "Portfolio projects", added: "OEE dashboard (M1 Shift B at 79%), a 29-day critical path, a growing Minitab library." },
     { rev: "G", t: "Lean Six Sigma White Belt and SAP business process course", added: "Common vocabulary with plant, quality and purchasing teams." },
