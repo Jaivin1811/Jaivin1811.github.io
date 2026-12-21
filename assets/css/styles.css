@@ -338,7 +338,7 @@ dialog::backdrop{background:rgba(8,14,18,.62);backdrop-filter:blur(3px)}
 .pd-sec ol{counter-reset:o}
 .pd-sec ol li{counter-increment:o;position:relative;padding-left:32px;margin-bottom:8px;line-height:1.5}
 .pd-sec ol li::before{content:counter(o);position:absolute;left:0;top:.1em;width:22px;height:22px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 .75rem var(--sans)}
-.pd-gallery{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px}
+.pd-gallery{margin:0 26px 26px;border-top:1px solid var(--line);padding-top:22px}
 .pd-gallery h4{margin-bottom:12px}
 .pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .pg-grid figure{margin:0;border:1px solid var(--line-strong);background:var(--card);padding:8px}
