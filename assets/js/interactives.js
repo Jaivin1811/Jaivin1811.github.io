@@ -214,5 +214,137 @@
     drawHeat(); drawPar();
   };
 
+  /* ---------- I-chart with Minitab-style tests for special causes ---------- */
+  I.controlChart = (el) => {
+    // Simulated example: shaft diameter, nominal 10.00 mm, spec 10.00 ± 0.15 mm.
+    const N = 30, BASE = 20, LSL = 9.85, USL = 10.15;
+    function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function sample(seed) {
+      const r = rng(seed), a = [];
+      for (let i = 0; i < N; i++) { const z = Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()); a.push(+(10 + 0.035 * z).toFixed(3)); }
+      return a;
+    }
+    let seed = 7, data, base;
+    // Control limits come from the first 20 points (phase I) and stay fixed, as in practice.
+    function setLimits() {
+      const b = data.slice(0, BASE), m = b.reduce((x, y) => x + y, 0) / BASE;
+      let mr = 0; for (let i = 1; i < BASE; i++) mr += Math.abs(b[i] - b[i - 1]);
+      const sg = mr / (BASE - 1) / 1.128;
+      base = { cl: m, sg };
+    }
+    function reset(newSeed) { if (newSeed) seed = newSeed; data = sample(seed); setLimits(); }
+    reset();
+
+    el.innerHTML = `
+      <div class="ix-title"><span>Control chart lab</span><span class="ix-sub">I-chart · limits from points 1–20 · Minitab tests 1, 2, 3 and 5</span></div>
+      <div class="ix-grid">
+        <div class="ix-left">
+          <svg class="ix-svg ix-cc" viewBox="0 0 320 200" role="img" aria-label="Individuals control chart. Drag a point up or down, or focus it and use the arrow keys, to see which tests for special causes it fails."></svg>
+          <div class="readout ix-ro">
+            <div><span class="k">Points flagged</span><span class="v ix-acc" data-o="nf"></span></div>
+            <div><span class="k">Mean</span><span class="v" data-o="mean"></span></div>
+            <div><span class="k">Cp</span><span class="v" data-o="cp"></span></div>
+            <div><span class="k">Cpk</span><span class="v" data-o="cpk"></span></div>
+          </div>
+        </div>
+        <div class="ix-right">
+          <div class="ix-seg" role="group" aria-label="Add a special cause">
+            <button type="button" data-a="shift">Shift mean</button>
+            <button type="button" data-a="trend">Add trend</button>
+            <button type="button" data-a="spike">Add outlier</button>
+            <button type="button" data-a="new">New sample</button>
+            <button type="button" data-a="reset">Reset</button>
+          </div>
+          <ul class="ix-tests" aria-live="polite"></ul>
+          <p class="ix-note">Simulated data: a shaft diameter of 10.00 ± 0.15 mm. Drag any point, or use the buttons to inject a special cause and watch which test catches it.</p>
+        </div>
+      </div>`;
+
+    const svg = el.querySelector('.ix-cc');
+    const out = (k, t) => { el.querySelector(`[data-o="${k}"]`).textContent = t; };
+    const X0 = 18, X1 = 258, Y0 = 18, Y1 = 166;
+    const lo = () => base.cl - 4.2 * base.sg, hi = () => base.cl + 4.2 * base.sg;
+    const px = (i) => X0 + i * (X1 - X0) / (N - 1);
+    const py = (v) => Y1 - (v - lo()) / (hi() - lo()) * (Y1 - Y0);
+    const vy = (y) => lo() + (Y1 - y) / (Y1 - Y0) * (hi() - lo());
+
+    function tests() {
+      const { cl, sg } = base, z = data.map((v) => (v - cl) / sg), f = data.map(() => []);
+      const T = { 1: '1 point more than 3σ from the centre line', 2: '9 points in a row on the same side', 3: '6 points in a row all increasing or all decreasing', 5: '2 out of 3 points more than 2σ on the same side' };
+      z.forEach((v, i) => { if (Math.abs(v) > 3) f[i].push(1); });
+      for (let i = 8; i < N; i++) { const w = z.slice(i - 8, i + 1); if (w.every((v) => v > 0) || w.every((v) => v < 0)) f[i].push(2); }
+      for (let i = 5; i < N; i++) { const w = data.slice(i - 5, i + 1); let up = true, dn = true; for (let k = 1; k < 6; k++) { if (w[k] <= w[k - 1]) up = false; if (w[k] >= w[k - 1]) dn = false; } if (up || dn) f[i].push(3); }
+      for (let i = 2; i < N; i++) { const w = z.slice(i - 2, i + 1); if (w.filter((v) => v > 2).length >= 2 || w.filter((v) => v < -2).length >= 2) if (Math.abs(z[i]) > 2) f[i].push(5); }
+      return { f, T };
+    }
+
+    function draw() {
+      const { cl, sg } = base, { f, T } = tests();
+      const lim = [[3, 'UCL'], [2, ''], [-2, ''], [-3, 'LCL']];
+      let s = `<path d="M${X0} ${Y0 - 6}V${Y1}H${X1 + 4}" class="d-thin"/>
+               <rect x="${px(0) - 4}" y="${Y0 - 8}" width="${px(BASE - 1) - px(0) + 8}" height="${Y1 - Y0 + 10}" class="ix-phase"/>
+               <text x="${(px(0) + px(BASE - 1)) / 2}" y="${Y1 + 14}" class="d-text d-faint">limits set on points 1–20</text>
+               <path d="M${X0} ${py(cl)}H${X1}" class="d-line"/><text x="${X1 + 6}" y="${py(cl) + 3}" class="d-text" text-anchor="start">CL ${cl.toFixed(3)}</text>`;
+      lim.forEach(([k, l]) => {
+        const y = py(cl + k * sg);
+        s += `<path d="M${X0} ${y}H${X1}" class="${Math.abs(k) === 3 ? 'd-acc-line ix-lim' : 'd-thin d-dash'}"/>`;
+        if (l) s += `<text x="${X1 + 6}" y="${y + 3}" class="d-text" text-anchor="start">${l} ${(cl + k * sg).toFixed(3)}</text>`;
+      });
+      [1, 10, 20, 30].forEach((n) => { s += `<text x="${px(n - 1)}" y="${Y1 + 26}" class="d-text d-faint">${n}</text>`; });
+      s += `<path d="${data.map((v, i) => (i ? 'L' : 'M') + px(i) + ' ' + py(v)).join('')}" class="d-thin" style="stroke:var(--ink-2)"/>`;
+      data.forEach((v, i) => {
+        const bad = f[i].length > 0;
+        s += `<g class="ix-pt" tabindex="0" role="slider" aria-label="Point ${i + 1}" aria-valuenow="${v.toFixed(3)}" aria-valuetext="${v.toFixed(3)} mm${bad ? ', fails test ' + f[i].join(', ') : ''}" data-i="${i}">
+                <circle cx="${px(i)}" cy="${py(v)}" r="9" fill="transparent"/>
+                <circle cx="${px(i)}" cy="${py(v)}" r="${bad ? 3.6 : 2.8}" class="${bad ? 'd-acc-fill' : 'd-node-fill'}"/>
+                ${bad ? `<text x="${px(i)}" y="${py(v) - 7}" class="d-text ix-tno">${f[i].join(',')}</text>` : ''}
+              </g>`;
+      });
+      svg.innerHTML = s;
+
+      const flagged = f.filter((x) => x.length).length;
+      const m = data.reduce((a, b) => a + b, 0) / N;
+      let mr = 0; for (let i = 1; i < N; i++) mr += Math.abs(data[i] - data[i - 1]);
+      const sw = mr / (N - 1) / 1.128;
+      out('nf', `${flagged} of ${N}`);
+      out('mean', m.toFixed(3));
+      out('cp', ((USL - LSL) / (6 * sw)).toFixed(2));
+      out('cpk', (Math.min(USL - m, m - LSL) / (3 * sw)).toFixed(2));
+
+      const hits = {};
+      f.forEach((x, i) => x.forEach((t) => { (hits[t] = hits[t] || []).push(i + 1); }));
+      const ul = el.querySelector('.ix-tests');
+      ul.innerHTML = Object.keys(hits).length
+        ? Object.keys(hits).map((t) => `<li><b>Test ${t}</b><span>${T[t]}</span><small>Point${hits[t].length > 1 ? 's' : ''} ${hits[t].join(', ')}</small></li>`).join('')
+        : '<li class="ok"><b>In control</b><span>No test for special causes failed.</span></li>';
+    }
+
+    // Drag and keyboard editing
+    let drag = null;
+    const toSvgY = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()).y; };
+    svg.addEventListener('pointerdown', (e) => { const g = e.target.closest('.ix-pt'); if (!g) return; drag = +g.dataset.i; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svg.addEventListener('pointermove', (e) => { if (drag === null) return; const y = Math.max(Y0, Math.min(Y1, toSvgY(e))); data[drag] = +vy(y).toFixed(3); draw(); });
+    const end = () => { if (drag !== null) { const i = drag; drag = null; const g = svg.querySelector(`.ix-pt[data-i="${i}"]`); if (g) g.focus({ preventScroll: true }); } };
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    svg.addEventListener('keydown', (e) => {
+      const g = e.target.closest('.ix-pt'); if (!g || !/^Arrow(Up|Down)$/.test(e.key)) return;
+      e.preventDefault(); const i = +g.dataset.i;
+      data[i] = +Math.max(lo(), Math.min(hi(), data[i] + (e.key === 'ArrowUp' ? 1 : -1) * base.sg * 0.25)).toFixed(3);
+      draw(); svg.querySelector(`.ix-pt[data-i="${i}"]`).focus();
+    });
+
+    el.querySelector('.ix-seg').addEventListener('click', (e) => {
+      const a = e.target.closest('button'); if (!a) return;
+      const sg = base.sg;
+      if (a.dataset.a === 'shift') for (let i = BASE; i < N; i++) data[i] = +(data[i] + 1.6 * sg).toFixed(3);
+      if (a.dataset.a === 'trend') for (let i = 21; i < 28; i++) data[i] = +(base.cl - 1.2 * sg + (i - 21) * 0.45 * sg).toFixed(3);
+      if (a.dataset.a === 'spike') data[28] = +(base.cl + 3.6 * sg).toFixed(3);
+      if (a.dataset.a === 'new') reset(Math.floor(Math.random() * 1e6));
+      if (a.dataset.a === 'reset') reset(7);
+      draw();
+    });
+    draw();
+  };
+
   window.Interactives = I;
 })();

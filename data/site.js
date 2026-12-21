@@ -141,7 +141,7 @@ window.PORTFOLIO = {
   /* ---------- Projects ----------
      To add a project: copy one object, paste it at the top of the list,
      change the id, and fill in the fields. Empty fields are hidden.
-     interactive: optional live figure in the project view: smvPlanner | oeeLosses
+     interactive: optional live figure in the project view: smvPlanner | oeeLosses | controlChart
      diagram:  one of probe | oee | pareto | network | rail | mcdm | control | forming | capacity
      image:    optional path like "assets/img/my-project.png" (replaces the diagram)
      featured: true makes the card wide
@@ -278,6 +278,7 @@ window.PORTFOLIO = {
       short: "Self-study, worked examples",
       summary: "A set of worked examples covering the standard quality and statistics toolkit.",
       diagram: "control",
+      interactive: "controlChart",
       problem: "Quality methods are easy to read about and easy to apply wrongly. Worked examples make the choices visible: which chart, which test, which assumption.",
       objectives: [
         "Practise each method on a dataset until the output reads naturally.",
