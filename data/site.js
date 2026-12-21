@@ -153,20 +153,27 @@ window.PORTFOLIO = {
       type: "Research",
       status: "In progress",
       title: "Analysis of Workpiece Probe Accuracy and Their Potential Applications in Manufacturing",
-      short: "Master's thesis",
-      summary: "How accurately do workpiece probes measure, and which manufacturing tasks can that accuracy support?",
+      short: "Master's thesis, supervised by Ing. Lenka Čepová, Ph.D.",
+      summary: "How accurately and how fast do workpiece probes measure on real CNC machines, and when can that accuracy be trusted for setup, in-process control or inspection?",
       diagram: "probe",
-      problem: "A workpiece probe lets a machine find and measure a part without taking it out of the setup. Every result depends on the probe's accuracy, and that changes with probe type, stylus, approach speed, direction and temperature. Manufacturers need to know when a probe is good enough to trust for setup, in-process control or final inspection.",
+      problem: "A workpiece probe lets a CNC machine locate and measure a part without unclamping it, which shortens the loop between cutting and correcting. But manufacturers usually publish a single repeatability figure from ideal conditions. On a production machine, the result depends on the whole chain: probe, stylus, signal transmission, controller, machine axes, temperature and measuring strategy. A biased probe result written into a tool offset becomes an error on every later part.",
       objectives: [
-        "Compare common workpiece probe types and the error sources that limit each one.",
-        "Evaluate probe accuracy and repeatability under defined test conditions.",
-        "Relate measured accuracy to tolerance requirements, so a probe can be matched to a task.",
-        "Identify practical applications in manufacturing: setup, in-process measurement and inspection."
+        "Give an overview of workpiece probes and their applications on CNC turning and milling machines.",
+        "Analyse the factors that affect measurement accuracy and probing efficiency.",
+        "Develop a methodology, based on ISO 230-10, to compare selected probes on the same machines.",
+        "Measure accuracy, repeatability and time, and evaluate the impact on the manufacturing process.",
+        "Recommend how to use each probe with regard to productivity and cost-effectiveness."
       ],
-      tools: ["Metrology", "Measurement uncertainty", "Statistical analysis", "GD&T"],
-      method: "Literature review of probing technology, followed by structured accuracy tests and statistical analysis of the results.",
-      implementation: "Test set-up and procedure will be summarised here once the thesis is finalised.",
-      results: ["Results and key findings will be published here when the thesis is complete."],
+      tools: ["ISO 230-10", "GUM uncertainty budget", "Bias and repeatability", "Cp/Cpk", "OEE", "Renishaw probes", "CNC turning and milling"],
+      method: "Literature and standards review, then on-machine tests that compare three probe principles on the same machines with the same artefacts and procedure, reporting accuracy and cycle time together.",
+      implementation: "Equipment at the Department of Mechanical Technology, VŠB-TUO: Renishaw RMP600 (strain gauge, radio), RMP60 (kinematic, radio) and OMP40-2 (kinematic, optical) probes with ruby styli, on a Mazak INTEGREX i-350H ST, DMG MORI DMU 50, MAS MCV 1270 and GF Mikron MILL S 200 U. The theoretical part is written. The test methodology and measurements are next.",
+      results: [
+        "Completed chapter 1: probe principles, transmission, stylus materials, qualification and typical turning and milling applications, illustrated with my own photos of the department's probes and machines.",
+        "Completed chapter 2: mapped the measurement chain and its error sources (pre-travel and lobing, stylus deflection, machine and thermal errors, workpiece and strategy), set out an uncertainty budget structure, and modelled probing cycle time.",
+        "Key insight for the tests: catalogue repeatability covers only random error, while systematic errors of kinematic probes can be at least twice as large. That is why the probes will be compared on the same machine, with accuracy and time evaluated together.",
+        "Linked probe accuracy to productivity: measurement variation inflates observed process variation (lower Cpk), and probing trades setup time (availability) against cycle time (performance) in OEE.",
+        "Next: measurements on the department's machines, then recommendations. Results will be added here."
+      ],
       links: []
     },
     {
