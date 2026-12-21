@@ -195,7 +195,7 @@ window.PORTFOLIO = {
       ],
       links: [
         { label: "LinkedIn post", href: "https://lnkd.in/p/dgEensd8" },
-        { label: "Tableau Public dashboard", href: "" },
+        { label: "Tableau Public dashboard", href: "https://public.tableau.com/app/profile/jaivin.muthukumar/viz/OEE_Tableau/Dashboard1" },
         { label: "GitHub", href: "" }
       ]
     },
@@ -227,7 +227,8 @@ window.PORTFOLIO = {
         "Planner example: for 12,000 pieces in 10 days, the target-based plan needs 74 workers while achieved efficiency gives 70."
       ],
       links: [
-        { label: "LinkedIn post", href: "https://lnkd.in/p/dh64BYdE" }
+        { label: "LinkedIn post", href: "https://lnkd.in/p/dh64BYdE" },
+        { label: "GitHub", href: "https://github.com/Jaivin1811/garment-smv-capacity-planning" }
       ]
     },
     {
