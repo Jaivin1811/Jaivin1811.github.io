@@ -125,5 +125,20 @@
     return wrap(`<path d="M24 150H300M24 30V150" class="d-line"/>${s}${T(160, 172, 'Needed vs used, by style')}`, 'Schematic comparing workers needed with workers used per style');
   };
 
+  D.fmea = () => {
+    // Action Priority per FMEA cause line: 14 of 16 high today, 5 of 16 high after actions.
+    const grid = (x, high) => {
+      let c = '';
+      for (let i = 0; i < 16; i++) {
+        c += `<rect x="${x + (i % 4) * 28}" y="${38 + Math.floor(i / 4) * 26}" width="22" height="20" class="${i < high ? 'd-acc-fill' : 'd-hatch'}"/>`;
+      }
+      return c;
+    };
+    return wrap(`${T(77, 24, 'Current')}${grid(24, 14)}
+      <path d="M144 87H172M165 81L173 87L165 93" class="d-line"/>
+      ${T(239, 24, 'After actions')}${grid(186, 5)}
+      ${T(160, 170, 'High action priority in red')}`, 'FMEA cause lines with high action priority: 14 of 16 today, 5 of 16 after actions');
+  };
+
   window.Diagrams = D;
 })();

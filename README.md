@@ -57,7 +57,7 @@ In `data/site.js`, copy any object in `projects`, paste it at the top, change `i
 {
   id: "my-new-project", type: "Analytics", status: "In progress",
   title: "…", short: "…", summary: "…",
-  diagram: "pareto",                 // probe | oee | pareto | network | rail | mcdm | control | forming | capacity
+  diagram: "pareto",                 // probe | oee | pareto | network | rail | mcdm | control | forming | capacity | fmea
   image: "assets/img/my-project.png",// optional, replaces the diagram
   problem: "…", objectives: ["…"], tools: ["…"], method: "…",
   implementation: "…", results: ["…"],

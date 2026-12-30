@@ -142,7 +142,7 @@ window.PORTFOLIO = {
      To add a project: copy one object, paste it at the top of the list,
      change the id, and fill in the fields. Empty fields are hidden.
      interactive: optional live figure in the project view: smvPlanner | oeeLosses | qualityLab
-     diagram:  one of probe | oee | pareto | network | rail | mcdm | control | forming | capacity
+     diagram:  one of probe | oee | pareto | network | rail | mcdm | control | forming | capacity | fmea
      image:    optional path like "assets/img/my-project.png" (replaces the diagram)
      featured: true makes the card wide
      links:    [{ label: "GitHub", href: "https://…" }]                          */
@@ -185,6 +185,36 @@ window.PORTFOLIO = {
       ],
       galleryNote: "Photos taken by me at the Department of Mechanical Technology, VŠB-TUO.",
       links: []
+    },
+    {
+      id: "fuel-system-recall-fmea",
+      type: "Quality",
+      status: "",
+      title: "Recall-driven FMEA and Control Plan for fuel systems",
+      short: "Excel workbook and Power BI dashboard",
+      summary: "What do 355 real safety recalls say about how fuel systems fail, and which of those failures could a check on the line have caught?",
+      diagram: "fmea",
+      problem: "An FMEA is often filled in from experience, so severity and occurrence scores are hard to trace. Safety recalls are failures that did reach customers. Using them as the input ties each line of the FMEA to real cases.",
+      objectives: [
+        "Find which failure modes and causes led to gasoline fuel system recalls.",
+        "Rank them by number of campaigns and by potentially affected units.",
+        "Build a process FMEA for the top five failure modes, with actions and re-scored priorities.",
+        "Turn the causes that production can catch into a Control Plan."
+      ],
+      tools: ["Excel", "Power Query", "Power BI", "AIAG-VDA PFMEA", "Control Plan", "8D", "Pareto analysis", "NHTSA recall data"],
+      method: "Severity comes from the consequence text of the recalls, occurrence from each cause's share of the 355 campaigns, and detection from whether an end-of-line check could have caught it. Action Priority uses a lookup adapted from the AIAG-VDA table.",
+      implementation: "Filtered the public NHTSA recall file to gasoline fuel system campaigns from 2015 to 2026, one row per campaign. Tagged each with a failure mode, a cause category and end-of-line detectability from the defect text (first pass AI-assisted, then reviewed by me). Built the Pareto charts, a 16-line FMEA, a 14-characteristic Control Plan and an 8D case on a fuel pump impeller recall in Excel, plus a one-page Power BI dashboard. Current controls and specifications are assumed example values, because recall records contain none.",
+      results: [
+        "The most frequent recall is not the largest: loose or improper connections lead with 66 campaigns, but fuel pump failures cover 42% of the 21.6 million potentially affected units.",
+        "Only 24% of campaigns were likely detectable by an end-of-line check. Many failures develop in service.",
+        "The FMEA covers 55% of campaigns and 67% of affected units. 14 of its 16 lines are high Action Priority today, and an estimated 5 stay high after the recommended actions.",
+        "Loose connections at assembly are the largest cause line (49 campaigns). Torque monitoring, connector click checks and lock-ring sensors take it from high to low.",
+        "The Control Plan addresses 90 campaigns but only 13% of affected units, so the biggest lever is design validation and field monitoring, not more inspection."
+      ],
+      links: [
+        { label: "LinkedIn post", href: "" },   // TODO: paste the post link
+        { label: "GitHub", href: "https://github.com/Jaivin1811/fuel-system-recall-fmea" }
+      ]
     },
     {
       id: "oee-dashboard",
@@ -344,7 +374,7 @@ window.PORTFOLIO = {
       { n: "SPC", s: "applied" },
       { n: "Process capability (Cp/Cpk)", s: "studied" },
       { n: "Gauge R&R / MSA", s: "applied" },
-      { n: "FMEA", s: "studied" },
+      { n: "FMEA and Control Plan", s: "applied" },
       { n: "ISO 9001:2015", s: "studied" }
     ]},
     { cat: "Lean manufacturing", blurb: "Taking time and waste out of the process.", items: [
