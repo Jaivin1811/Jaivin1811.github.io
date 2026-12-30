@@ -212,7 +212,7 @@ window.PORTFOLIO = {
         "The Control Plan addresses 90 campaigns but only 13% of affected units, so the biggest lever is design validation and field monitoring, not more inspection."
       ],
       links: [
-        { label: "LinkedIn post", href: "" },   // TODO: paste the post link
+        { label: "LinkedIn post", href: "https://lnkd.in/p/dcXHBz-B" },
         { label: "GitHub", href: "https://github.com/Jaivin1811/fuel-system-recall-fmea" }
       ]
     },
