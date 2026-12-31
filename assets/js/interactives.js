@@ -508,5 +508,128 @@
     show('controlChart');
   };
 
+  /* ---------- Recall-driven FMEA explorer ---------- */
+  I.recallFmea = (el) => {
+    // From the Excel workbook: [failure mode, recall campaigns, potentially affected units]
+    const modes = [
+      ["Loose connection", 66, 1225098],
+      ["Fuel pump failure", 46, 9031713],
+      ["Crack or fracture", 42, 3808970],
+      ["Seal or gasket", 32, 572946],
+      ["Leak, cause not stated", 29, 489246],
+      ["Wear or chafing", 28, 318160],
+      ["Wrong/missing part", 27, 96582],
+      ["Crash integrity", 13, 463199],
+      ["Other", 12, 2028668],
+      ["Electrical fault", 12, 1052321],
+      ["Software", 12, 831448],
+      ["Material degradation", 9, 750270],
+      ["Corrosion", 8, 357230],
+      ["Heat damage", 7, 440007],
+      ["Contamination", 6, 27627],
+      ["Fuel level error", 6, 74613]
+    ];
+    // FMEA cause lines: now / aft = [S, O, D, Action Priority]
+    const lines = [
+      { n: 1, m: "Fuel pump failure", c: "Supplier part", k: 7, now: [8, 4, 9, "H"], aft: [8, 4, 6, "M"], a: "Plating thickness and adhesion tests in PPAP and lot release; supplier process audit." },
+      { n: 2, m: "Fuel pump failure", c: "Manufacturing process", k: 5, now: [8, 4, 9, "H"], aft: [8, 4, 5, "M"], a: "Impeller Cpk of 1.67 or better, crimp force monitoring, flow and pressure test of every pump." },
+      { n: 3, m: "Fuel pump failure", c: "Material", k: 2, now: [8, 3, 9, "M"], aft: [8, 3, 7, "M"], a: "Fuel immersion test (E10, E85) before release; re-validate every material change." },
+      { n: 4, m: "Fuel pump failure", c: "Unknown", k: 31, now: [8, 8, 9, "H"], aft: [8, 6, 7, "H"], a: "Teardown of field returns, Weibull analysis of warranty data, endurance run-in per lot." },
+      { n: 5, m: "Crack or fracture", c: "Unknown", k: 29, now: [10, 8, 9, "H"], aft: [10, 6, 7, "H"], a: "Pressure-pulse and thermal-cycle fatigue tests; periodic burst tests per lot." },
+      { n: 6, m: "Crack or fracture", c: "Manufacturing process", k: 6, now: [10, 4, 7, "H"], aft: [10, 3, 4, "L"], a: "Weld monitoring with automatic reject; 100% leak test; periodic weld peel test." },
+      { n: 7, m: "Crack or fracture", c: "Design", k: 5, now: [10, 4, 9, "H"], aft: [10, 3, 7, "H"], a: "Thermal mapping, heat shields and a minimum clearance rule in design." },
+      { n: 8, m: "Loose connection", c: "Assembly", k: 49, now: [10, 8, 4, "H"], aft: [10, 3, 2, "L"], a: "Torque and angle monitoring with reject; connector click check; lock-ring sensor." },
+      { n: 9, m: "Loose connection", c: "Manufacturing process", k: 2, now: [10, 3, 7, "H"], aft: [10, 3, 4, "L"], a: "Crimp force monitoring with 100% reject; pull-test samples every shift." },
+      { n: 10, m: "Loose connection", c: "Unknown", k: 14, now: [10, 5, 7, "H"], aft: [10, 3, 7, "H"], a: "Prevailing-torque or thread-locking fasteners; vibration test of fuel joints." },
+      { n: 11, m: "Seal or gasket", c: "Manufacturing process", k: 9, now: [10, 5, 6, "H"], aft: [10, 3, 2, "L"], a: "100% helium leak test of tanks and sealed assemblies; seam process monitoring." },
+      { n: 12, m: "Seal or gasket", c: "Material", k: 4, now: [10, 4, 9, "H"], aft: [10, 3, 6, "M"], a: "Heat and fuel ageing test of seal materials; material certificates per lot." },
+      { n: 13, m: "Seal or gasket", c: "Design", k: 4, now: [10, 4, 9, "H"], aft: [10, 3, 5, "M"], a: "Tolerance stack-up of cap and neck; rollover valve seal test; go/no-go gauge." },
+      { n: 14, m: "Seal or gasket", c: "Assembly", k: 3, now: [10, 3, 4, "L"], aft: [10, 3, 2, "L"], a: "Vision check of O-ring seating; assembly lubricant; leak test after assembly." },
+      { n: 15, m: "Wear or chafing", c: "Design", k: 15, now: [10, 7, 9, "H"], aft: [10, 3, 7, "H"], a: "Clearance study with a minimum gap rule; protective sleeves; routing standard." },
+      { n: 16, m: "Wear or chafing", c: "Assembly", k: 11, now: [10, 5, 7, "H"], aft: [10, 3, 5, "M"], a: "Routing fixture and fixed clips; photo standard and end-of-line routing check." }
+    ];
+    const N = modes.reduce((a, m) => a + m[1], 0), U = modes.reduce((a, m) => a + m[2], 0);
+    const inFmea = new Set(lines.map((l) => l.m));
+    const AP = { H: 'High', M: 'Medium', L: 'Low' };
+    let by = 1, when = 'now', mode = 'Loose connection', sel = 8;
+
+    el.innerHTML = `
+      <div class="ix-title"><span>Recall FMEA explorer</span><span class="ix-sub">${N} NHTSA campaigns · ${fmt(U / 1e6, 1)} M potentially affected units · 16 FMEA cause lines</span></div>
+      <div class="ix-grid">
+        <div class="ix-left">
+          <div class="ix-seg" role="group" aria-label="Rank failure modes by" style="margin:0 0 10px">
+            <button type="button" data-by="1">By campaigns</button><button type="button" data-by="2">By affected units</button>
+          </div>
+          <svg class="ix-svg ix-modes" viewBox="0 0 320 262" role="group" aria-label="Failure modes ranked. Select one of the five modes covered by the FMEA to mark its cause lines."></svg>
+          <div class="readout ix-ro">
+            <div><span class="k">Failure mode</span><span class="v" data-o="mode"></span></div>
+            <div><span class="k">Campaigns</span><span class="v" data-o="camp"></span></div>
+            <div><span class="k">Affected units</span><span class="v" data-o="units"></span></div>
+            <div><span class="k">Share of units</span><span class="v ix-acc" data-o="share"></span></div>
+          </div>
+        </div>
+        <div class="ix-right">
+          <div class="ix-seg" role="group" aria-label="FMEA state" style="margin-bottom:10px">
+            <button type="button" data-when="now">Current</button><button type="button" data-when="aft">After actions</button>
+          </div>
+          <svg class="ix-svg ix-ap" viewBox="0 0 320 176" role="group" aria-label="Action Priority of the 16 FMEA cause lines. Select a line to see its scores and action."></svg>
+          <ul class="ix-tests" aria-live="polite"></ul>
+          <p class="ix-note">Select a failure mode in bold to outline its cause lines, or a numbered line to see its scores and action. After-action scores are estimates.</p>
+        </div>
+      </div>`;
+    const $m = el.querySelector('.ix-modes'), $a = el.querySelector('.ix-ap'), $d = el.querySelector('.ix-tests');
+    const out = (k, t) => { el.querySelector(`[data-o="${k}"]`).textContent = t; };
+
+    function drawModes() {
+      const rows = modes.slice().sort((a, b) => b[by] - a[by]), max = rows[0][by], x0 = 122, W = 150, rh = 14.6, y0 = 22;
+      let s = `<text x="8" y="14" class="d-text" text-anchor="start">FAILURE MODE</text><text x="312" y="14" class="d-text d-dimtext" text-anchor="end">${by === 1 ? 'campaigns' : 'units, millions'}</text>`;
+      rows.forEach((m, i) => {
+        const y = y0 + i * rh, w = Math.max(1, m[by] / max * W), can = inFmea.has(m[0]), on = m[0] === mode;
+        const val = by === 1 ? m[1] : fmt(m[2] / 1e6, 2);
+        s += `<g${can ? ` class="ix-cell" tabindex="0" role="button" aria-pressed="${on}" data-m="${m[0]}" aria-label="${m[0]}: ${m[1]} campaigns, ${fmt(m[2] / 1e6, 2)} million units"` : ''}>
+          <rect x="4" y="${y}" width="312" height="${rh}" fill="transparent"/>
+          <text x="${x0 - 6}" y="${y + 10.6}" class="d-text${can ? ' d-strong' : ' d-faint'}" style="font-size:10px" text-anchor="end">${m[0]}</text>
+          <rect x="${x0}" y="${y + 2.3}" width="${w}" height="${rh - 4.6}" class="${on ? 'd-acc-fill' : can ? 'd-node-fill' : 'd-hatch'}"/>
+          <text x="${x0 + w + 5}" y="${y + 10.6}" class="d-text" style="font-size:10px" text-anchor="start">${val}</text></g>`;
+      });
+      $m.innerHTML = s;
+      const m = modes.find((q) => q[0] === mode);
+      out('mode', m[0]); out('camp', `${m[1]} of ${N}`); out('units', fmt(m[2] / 1e6, 2) + ' M'); out('share', fmt(m[2] / U * 100, 1) + '%');
+      el.querySelectorAll('[data-by]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.by === by));
+    }
+    function drawAp() {
+      const x0 = 16, y0 = 28, w = 72, h = 28;
+      const high = lines.filter((l) => l[when][3] === 'H').length;
+      let s = `<text x="${x0}" y="17" class="d-text" text-anchor="start">ACTION PRIORITY</text><text x="${x0 + 4 * w}" y="17" class="d-text d-strong" text-anchor="end">${high} of 16 high</text>`;
+      lines.forEach((l, i) => {
+        const x = x0 + (i % 4) * w, y = y0 + Math.floor(i / 4) * h, p = l[when][3], on = l.n === sel;
+        s += `<g class="ix-cell" tabindex="0" role="button" aria-pressed="${on}" data-n="${l.n}" aria-label="Line ${l.n}, ${l.m}, ${l.c}: ${AP[p]}">
+          <rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" class="ix-ap-${p}"/>
+          <text x="${x + 9}" y="${y + h / 2 + 4}" class="d-text${p === 'H' ? ' ix-inv' : ''}" text-anchor="start">${l.n}</text>
+          <text x="${x + w - 9}" y="${y + h / 2 + 4}" class="d-text d-strong${p === 'H' ? ' ix-inv' : ''}" text-anchor="end">${p}</text>
+          ${l.m === mode ? `<rect x="${x + 3.5}" y="${y + 3.5}" width="${w - 7}" height="${h - 7}" class="ix-mark${p === 'H' ? ' inv' : ''}"/>` : ''}
+          ${on ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="ix-sel"/>` : ''}</g>`;
+      });
+      [['H', 'High'], ['M', 'Medium'], ['L', 'Low']].forEach(([p, t], i) => {
+        const x = x0 + 2 + i * 62; s += `<rect x="${x}" y="153" width="10" height="10" class="ix-ap-${p}"/><text x="${x + 15}" y="162" class="d-text" text-anchor="start">${t}</text>`;
+      });
+      s += `<rect x="${x0 + 190}" y="153" width="10" height="10" class="ix-mark"/><text x="${x0 + 205}" y="162" class="d-text" text-anchor="start">Selected mode</text>`;
+      $a.innerHTML = s;
+      const l = lines.find((q) => q.n === sel), f = (q) => `S${q[0]} · O${q[1]} · D${q[2]} → ${AP[q[3]]}`;
+      $d.innerHTML = `<li class="${{ H: 'bad', M: 'warn', L: 'ok' }[l[when][3]]}"><b>${l.n}</b><span><strong>${l.m}, ${l.c === 'Unknown' ? 'cause not stated' : l.c.toLowerCase()}</strong> (${l.k} campaigns)</span><small>Current: ${f(l.now)}</small><small>After: ${f(l.aft)}</small><span style="grid-column:2">${l.a}</span></li>`;
+      el.querySelectorAll('[data-when]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.when === when));
+    }
+    function act(e) {
+      const t = e.target, b = t.closest('[data-by]'), w = t.closest('[data-when]'), m = t.closest('[data-m]'), n = t.closest('[data-n]');
+      if (b) { by = +b.dataset.by; drawModes(); }
+      if (w) { when = w.dataset.when; drawAp(); }
+      if (m) { mode = m.dataset.m; sel = lines.filter((l) => l.m === mode).sort((p, q) => q.k - p.k)[0].n; drawModes(); drawAp(); el.querySelector(`[data-m="${mode}"]`).focus(); }
+      if (n) { sel = +n.dataset.n; mode = lines.find((l) => l.n === sel).m; drawModes(); drawAp(); el.querySelector(`[data-n="${sel}"]`).focus(); }
+    }
+    el.addEventListener('click', act);
+    el.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.ix-cell')) { e.preventDefault(); act(e); } });
+    drawModes(); drawAp();
+  };
+
   window.Interactives = I;
 })();

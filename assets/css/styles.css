@@ -524,3 +524,12 @@ svg .ix-zone.warn{fill:color-mix(in srgb,#e0a21a 10%,transparent)}
 svg .ix-zone.bad{fill:color-mix(in srgb,var(--accent) 8%,transparent)}
 .ix-k .nc{text-transform:none}
 .ix-ctls.one{grid-template-columns:1fr}
+/* Recall FMEA explorer */
+svg .ix-ap-H{fill:var(--accent)}
+svg .ix-ap-M{fill:color-mix(in srgb,#e0a21a 38%,var(--card));stroke:#c98a12;stroke-width:1}
+svg .ix-ap-L{fill:color-mix(in srgb,var(--ok) 22%,var(--card));stroke:var(--ok);stroke-width:1}
+svg .ix-inv{fill:#fff}
+svg .ix-mark{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 2}
+svg .ix-mark.inv{stroke:#fff}
+.ix-tests li.warn{border-left-color:#c98a12}
+.ix-tests li.warn b{color:var(--ink)}

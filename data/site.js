@@ -141,7 +141,7 @@ window.PORTFOLIO = {
   /* ---------- Projects ----------
      To add a project: copy one object, paste it at the top of the list,
      change the id, and fill in the fields. Empty fields are hidden.
-     interactive: optional live figure in the project view: smvPlanner | oeeLosses | qualityLab
+     interactive: optional live figure in the project view: smvPlanner | oeeLosses | qualityLab | recallFmea
      diagram:  one of probe | oee | pareto | network | rail | mcdm | control | forming | capacity | fmea
      image:    optional path like "assets/img/my-project.png" (replaces the diagram)
      featured: true makes the card wide
@@ -194,6 +194,7 @@ window.PORTFOLIO = {
       short: "Excel workbook and Power BI dashboard",
       summary: "What do 355 real safety recalls say about how fuel systems fail, and which of those failures could a check on the line have caught?",
       diagram: "fmea",
+      interactive: "recallFmea",
       problem: "An FMEA is often filled in from experience, so severity and occurrence scores are hard to trace. Safety recalls are failures that did reach customers. Using them as the input ties each line of the FMEA to real cases.",
       objectives: [
         "Find which failure modes and causes led to gasoline fuel system recalls.",
